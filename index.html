@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relationship Rules 2026</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #d63031;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .table-container {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th {
+            background-color: #d63031;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 18px;
+        }
+        
+        .red-header {
+            background-color: #d63031;
+        }
+        
+        .green-header {
+            background-color: #00b894;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+            vertical-align: top;
+        }
+        
+        tr:nth-child(even) {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+        
+        tr:hover {
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+        
+        .flag-item {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 8px;
+            border-radius: 5px;
+            margin-bottom: 5px;
+        }
+        
+        .flag-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .red-flag {
+            color: #d63031;
+            border-left: 3px solid #d63031;
+        }
+        
+        .green-flag {
+            color: #00b894;
+            border-left: 3px solid #00b894;
+        }
+        
+        .image-container {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .relationship-image {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin: 0 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 2s ease;
+            filter: hue-rotate(0deg) saturate(100%);
+        }
+        
+        .relationship-image:hover {
+            filter: hue-rotate(180deg) saturate(150%);
+            box-shadow: 0 0 20px 5px rgba(255, 255, 255, 0.8);
+            transform: scale(1.05);
+        }
+        
+        .voice-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 30px;
+            display: none;
+            align-items: center;
+        }
+        
+        .voice-indicator.active {
+            display: flex;
+        }
+        
+        .voice-indicator::before {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background-color: #00b894;
+            border-radius: 50%;
+            margin-right: 10px;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 184, 148, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(0, 184, 148, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 184, 148, 0);
+            }
+        }
+        
+        .speaking {
+            background-color: #ffeaa7;
+            animation: speaking 1.5s infinite;
+        }
+        
+        @keyframes speaking {
+            0%, 100% {
+                background-color: #ffeaa7;
+            }
+            50% {
+                background-color: #fdcb6e;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Relationship Rules 2026</h1>
+        
+        <div class="image-container">
+            <img src="https://picsum.photos/seed/redflags/200/200.jpg" alt="Red Flags" class="relationship-image" id="redImage">
+            <img src="https://picsum.photos/seed/relationship/200/200.jpg" alt="Relationship" class="relationship-image" id="centerImage">
+            <img src="https://picsum.photos/seed/greenflags/200/200.jpg" alt="Green Flags" class="relationship-image" id="greenImage">
+        </div>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="red-header">Maling Tao / Red Flags</th>
+                        <th class="green-header">Tamang Tao / Green Flags</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="flag-item red-flag" data-voice="female">Monogamy - 1st ex</div>
+                        </td>
+                        <td>
+                            <div class="flag-item green-flag" data-voice="male">Polygamy - 1-100 legit</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="flag-item red-flag" data-voice="female">Bigamy - 2nd ex</div>
+                        </td>
+                        <td>
+                            <div class="flag-item green-flag" data-voice="male">Basta lahat nagstay</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="flag-item red-flag" data-voice="female">Hindi nakamove on</div>
+                        </td>
+                        <td>
+                            <div class="flag-item green-flag" data-voice="male">Move on kapag hindi tumagal may iba nayan</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="flag-item red-flag" data-voice="female">Pinikot kasi may boyfriend na</div>
+                        </td>
+                        <td>
+                            <div class="flag-item green-flag" data-voice="male">Matuto maging kabit kay third wheel rebound</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="flag-item red-flag" data-voice="female">Buntis sila ng ex ko</div>
+                        </td>
+                        <td>
+                            <div class="flag-item green-flag" data-voice="male">Hindi ko na mahal si ex misis</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="flag-item red-flag" data-voice="female">Bumalik si ex</div>
+                        </td>
+                        <td>
+                            <div class="flag-item green-flag" data-voice="male">Kinalimutan ko nayan hindi ko na babalikan si ex</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="flag-item red-flag" data-voice="female">Ginawa akong tanga</div>
+                        </td>
+                        <td>
+                            <div class="flag-item green-flag" data-voice="male">Diretso impyerno buhay ni ex</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="flag-item red-flag" data-voice="female">Pinaiyak ko raw</div>
+                        </td>
+                        <td>
+                            <div class="flag-item green-flag" data-voice="male">Galit kasi past ex palitan nayan ng rebound</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="flag-item red-flag" data-voice="female">Kasalanan ko raw</div>
+                        </td>
+                        <td>
+                            <div class="flag-item green-flag" data-voice="male">Kasalanan ni ex sya nagtapos kaya bitawan nayan kaagad</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="flag-item red-flag" data-voice="female">Nangabit kasi selosa</div>
+                        </td>
+                        <td>
+                            <div class="flag-item green-flag" data-voice="male">Maghanap ka ng iba selosa ka pala e</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="flag-item red-flag" data-voice="female">Galit</div>
+                        </td>
+                        <td>
+                            <div class="flag-item green-flag" data-voice="male">Hindi kita papatawarin sa mga kasalanan mo sakin noon at ngayon gagawin kitang tanga habambuhay bahala ka sa buhay mo ex wag mo na ako mahalin at mahalin mo nalang yung sarili mo</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="flag-item red-flag" data-voice="female">Madali masira ang trust</div>
+                        </td>
+                        <td>
+                            <div class="flag-item green-flag" data-voice="male">Burahin ang trust ni ex</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="flag-item red-flag" data-voice="female">Hindi sya ready pero may iba na</div>
+                        </td>
+                        <td>
+                            <div class="flag-item green-flag" data-voice="male">Palitan kung hindi ready ipikot si ex</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="flag-item red-flag" data-voice="female">Self love hindi ka nya mahal</div>
+                        </td>
+                        <td>
+                            <div class="flag-item green-flag" data-voice="male">Self love mo mukha mo hindi kita mahal</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="flag-item red-flag" data-voice="female">Hanggang friendzones nalang sya</div>
+                        </td>
+                        <td>
+                            <div class="flag-item green-flag" data-voice="male">Walang forever sa friendzones may third party nayan</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="flag-item red-flag" data-voice="female">Hindi nyako mahal, ayaw at gusto tapusin dahil sya nakipagbreak hindi ako!</div>
+                        </td>
+                        <td>
+                            <div class="flag-item green-flag" data-voice="male">Makikipagbreak ako sa ayaw at sa gusto niya edi magmove on ka na!!!</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="voice-indicator" id="voiceIndicator">
+        <span id="voiceText">Nagsasalita...</span>
+    </div>
+    
+    <script>
+        // Check if browser supports speech synthesis
+        if ('speechSynthesis' in window) {
+            // Get all flag items
+            const flagItems = document.querySelectorAll('.flag-item');
+            const voiceIndicator = document.getElementById('voiceIndicator');
+            const voiceText = document.getElementById('voiceText');
+            
+            // Add click event to each flag item
+            flagItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // Get the text content
+                    const text = this.textContent;
+                    const voiceType = this.getAttribute('data-voice');
+                    
+                    // Cancel any ongoing speech
+                    window.speechSynthesis.cancel();
+                    
+                    // Create a new speech synthesis utterance
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    
+                    // Set language to Filipino
+                    utterance.lang = 'tl-PH';
+                    
+                    // Set voice based on data-voice attribute
+                    const voices = window.speechSynthesis.getVoices();
+                    
+                    // Filter for Filipino voices if available, otherwise use English
+                    const femaleVoices = voices.filter(voice => voice.name.includes('female') || voice.name.includes('Female'));
+                    const maleVoices = voices.filter(voice => voice.name.includes('male') || voice.name.includes('Male'));
+                    
+                    if (voiceType === 'female' && femaleVoices.length > 0) {
+                        utterance.voice = femaleVoices[0];
+                        voiceText.textContent = 'Babae ang nagsasalita...';
+                    } else if (voiceType === 'male' && maleVoices.length > 0) {
+                        utterance.voice = maleVoices[0];
+                        voiceText.textContent = 'Lalaki ang nagsasalita...';
+                    } else {
+                        // Fallback to default voice
+                        voiceText.textContent = 'Nagsasalita...';
+                    }
+                    
+                    // Add event listeners to show/hide voice indicator
+                    utterance.onstart = function() {
+                        voiceIndicator.classList.add('active');
+                        item.classList.add('speaking');
+                    };
+                    
+                    utterance.onend = function() {
+                        voiceIndicator.classList.remove('active');
+                        item.classList.remove('speaking');
+                    };
+                    
+                    utterance.onerror = function() {
+                        voiceIndicator.classList.remove('active');
+                        item.classList.remove('speaking');
+                    };
+                    
+                    // Speak the text
+                    window.speechSynthesis.speak(utterance);
+                });
+            });
+            
+            // Load voices when they're ready
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = function() {
+                    // Voices are loaded
+                };
+            }
+        } else {
+            console.log('Speech synthesis not supported');
+        }
+        
+        // Add image effects
+        const redImage = document.getElementById('redImage');
+        const centerImage = document.getElementById('centerImage');
+        const greenImage = document.getElementById('greenImage');
+        
+        // Apply random hue rotation on page load
+        window.addEventListener('load', function() {
+            redImage.style.filter = `hue-rotate(${Math.random() * 360}deg) saturate(100%)`;
+            centerImage.style.filter = `hue-rotate(${Math.random() * 360}deg) saturate(100%)`;
+            greenImage.style.filter = `hue-rotate(${Math.random() * 360}deg) saturate(100%)`;
+        });
+        
+        // Add click event to change image colors
+        redImage.addEventListener('click', function() {
+            this.style.filter = `hue-rotate(${Math.random() * 360}deg) saturate(${100 + Math.random() * 100}%)`;
+            this.style.boxShadow = `0 0 20px 5px rgba(255, 0, 0, 0.8)`;
+            setTimeout(() => {
+                this.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.2)';
+            }, 2000);
+        });
+        
+        centerImage.addEventListener('click', function() {
+            this.style.filter = `hue-rotate(${Math.random() * 360}deg) saturate(${100 + Math.random() * 100}%)`;
+            this.style.boxShadow = `0 0 20px 5px rgba(255, 255, 0, 0.8)`;
+            setTimeout(() => {
+                this.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.2)';
+            }, 2000);
+        });
+        
+        greenImage.addEventListener('click', function() {
+            this.style.filter = `hue-rotate(${Math.random() * 360}deg) saturate(${100 + Math.random() * 100}%)`;
+            this.style.boxShadow = `0 0 20px 5px rgba(0, 255, 0, 0.8)`;
+            setTimeout(() => {
+                this.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.2)';
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
